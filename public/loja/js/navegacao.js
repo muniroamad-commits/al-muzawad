@@ -32,7 +32,7 @@ function mostrarAvisoActualizacao(versao, urlDescarregar) {
   aviso.id = 'aviso-actualizacao-app';
   aviso.style.cssText = `
     position: fixed; left: 12px; right: 12px; bottom: 76px; z-index: 9999;
-    background: #233A5E; color: #EDE4CF; border-radius: 12px; padding: 12px 14px;
+    background: #211F20; color: #F5F0E6; border-radius: 12px; padding: 12px 14px;
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
     font-family: 'Archivo', sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.35);
   `;
@@ -40,11 +40,11 @@ function mostrarAvisoActualizacao(versao, urlDescarregar) {
     <span style="font-size:.82rem; line-height:1.3;">Nova versão da app disponível (${versao.replace(/^v/i, '')})</span>
     <div style="display:flex; align-items:center; gap:8px; flex-shrink:0;">
       <a href="${urlDescarregar}" target="_blank" rel="noopener"
-         style="background:#B35C38; color:#fff; padding:7px 14px; border-radius:8px; text-decoration:none; font-size:.78rem; font-weight:600; white-space:nowrap;">
+         style="background:#C9A12E; color:#211F20; padding:7px 14px; border-radius:8px; text-decoration:none; font-size:.78rem; font-weight:600; white-space:nowrap;">
         Actualizar
       </a>
       <button onclick="document.getElementById('aviso-actualizacao-app').remove()"
-              style="background:transparent; border:none; color:#EDE4CF; font-size:1.2rem; line-height:1; cursor:pointer; padding:0 4px;">
+              style="background:transparent; border:none; color:#F5F0E6; font-size:1.2rem; line-height:1; cursor:pointer; padding:0 4px;">
         &times;
       </button>
     </div>
@@ -75,7 +75,7 @@ function montarTopo(titulo) {
   return `
     <header class="topo-app">
       <span class="marca">
-        <img src="assets/icone.png" alt="" style="height:28px; width:28px; object-fit:contain; vertical-align:middle; margin-right:8px;">${titulo}
+        <img src="assets/logo.png" alt="" style="height:24px; width:auto; object-fit:contain; vertical-align:middle; margin-right:8px;">${titulo}
       </span>
       <div class="acoes-topo">
         <a href="carrinho.html" style="position:relative;">

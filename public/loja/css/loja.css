@@ -3,17 +3,17 @@
    ============================================================ */
 
 :root {
-  /* Paleta oficial da marca Al Muzawad: barro, índigo e oliveira */
-  --cor-fundo: #EDE4CF;        /* areia */
-  --cor-texto: #2A2118;        /* carvão */
-  --cor-texto-suave: #5B5346;
-  --cor-marca: #707B4A;        /* oliveira */
-  --cor-marca-escura: #233A5E; /* índigo */
-  --cor-acento: #B35C38;       /* barro */
-  --cor-acento-suave: #F1E0CB;
-  --cor-borda: #E3D5B8;
+  /* Paleta oficial da marca Al Muzawad: dourado, preto, marfim e bege */
+  --cor-fundo: #F5F0E6;        /* marfim */
+  --cor-texto: #211F20;        /* preto */
+  --cor-texto-suave: #6B6358;
+  --cor-marca: #C9A12E;        /* dourado */
+  --cor-marca-escura: #211F20; /* preto */
+  --cor-acento: #C9A12E;       /* dourado */
+  --cor-acento-suave: #D8C5A5; /* bege */
+  --cor-borda: #D8C5A5;        /* bege */
   --raio: 14px;
-  --sombra: 0 4px 18px rgba(42, 33, 24, 0.08);
+  --sombra: 0 4px 18px rgba(33, 31, 32, 0.08);
   --fonte-titulo: 'Fraunces', Georgia, serif;
   --fonte-corpo: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -35,22 +35,31 @@ img { max-width: 100%; display: block; }
 /* --- Cabeçalho --- */
 .topo-app {
   position: sticky; top: 0; z-index: 10;
-  background: var(--cor-marca-escura);
-  color: #fff;
-  padding: 16px 18px;
+  background: #fff;
+  color: var(--cor-texto);
+  padding: 14px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  border-bottom: 1px solid var(--cor-borda);
 }
-.topo-app .marca { font-family: var(--fonte-titulo); font-size: 1.15rem; }
+.topo-app .marca { font-family: var(--fonte-titulo); font-size: 1.15rem; display: flex; align-items: center; }
 .topo-app .acoes-topo { display: flex; gap: 14px; align-items: center; }
-.topo-app a { color: #EFE9DA; font-size: .85rem; position: relative; }
+.topo-app a { color: var(--cor-texto); font-size: .9rem; position: relative; }
 .contagem-cesto {
   position: absolute; top: -8px; right: -12px;
-  background: var(--cor-acento); color: #fff;
+  background: var(--cor-acento); color: var(--cor-texto);
   font-size: .68rem; font-weight: 700;
   border-radius: 50%; width: 18px; height: 18px;
   display: flex; align-items: center; justify-content: center;
+}
+
+/* --- Logótipo grande + slogan (só na página inicial) --- */
+.hero-marca { text-align: center; padding: 22px 18px 6px; }
+.hero-marca .hero-logo { max-width: 240px; margin: 0 auto; }
+.hero-marca .hero-slogan {
+  font-family: var(--fonte-titulo); font-style: italic;
+  color: var(--cor-texto-suave); margin-top: 8px; font-size: 1rem;
 }
 
 .faixa-busca { padding: 14px 18px 4px; }
@@ -71,7 +80,7 @@ img { max-width: 100%; display: block; }
   background: #fff; border: 1px solid var(--cor-borda);
   font-size: .85rem; color: var(--cor-texto-suave); cursor: pointer;
 }
-.chip.activo { background: var(--cor-marca); color: #fff; border-color: var(--cor-marca); }
+.chip.activo { background: var(--cor-marca); color: var(--cor-texto); border-color: var(--cor-marca); }
 
 /* --- Grelha de produtos --- */
 .conteudo { padding: 4px 18px 24px; max-width: 900px; margin: 0 auto; }
@@ -139,7 +148,7 @@ img { max-width: 100%; display: block; }
   font-family: var(--fonte-corpo); font-size: .95rem; font-weight: 600; cursor: pointer;
   width: 100%;
 }
-.btn-primario { background: var(--cor-acento); color: #fff; }
+.btn-primario { background: var(--cor-acento); color: var(--cor-texto); }
 .btn-primario:disabled { opacity: .5; }
 .btn-secundario { background: #fff; color: var(--cor-marca-escura); border: 1px solid var(--cor-borda); }
 .btn-fixo-baixo {

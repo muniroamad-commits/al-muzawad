@@ -139,6 +139,23 @@ async function criarCategoria(nome) {
   return { id: ref.id };
 }
 
+/** Actualiza o nome (e slug) de uma categoria já existente. */
+async function actualizarCategoria(id, nome) {
+  const slug = gerarSlug(nome);
+  await db.collection('categorias').doc(id).update({ nome, slug });
+  return { id };
+}
+
+/** Elimina uma categoria. Recusa se ainda houver produtos associados a ela,
+ * para não deixar produtos "órfãos" sem categoria válida. */
+async function apagarCategoria(id) {
+  const produtosSnap = await db.collection('produtos').where('categoria_id', '==', id).limit(1).get();
+  if (!produtosSnap.empty) {
+    throw new Error('Não é possível eliminar: ainda há produtos nesta categoria. Muda-os de categoria primeiro.');
+  }
+  await db.collection('categorias').doc(id).delete();
+}
+
 /* ---------------- Produtos ---------------- */
 
 async function listarProdutosAdmin() {
